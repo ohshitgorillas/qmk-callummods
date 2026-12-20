@@ -15,7 +15,7 @@ QMK's own one-shot mods (`OSM()`) decide between a tap and a hold with `TAPPING_
 
 - **A mod is used up when the next key goes down,** not when it comes back up as in Callum's. Tap Shift and roll through two letters, pressing the second before releasing the first: Callum's shifts both, these shift only the first.
 - **A second tap cancels** the waiting mod, and so does `CM_CNCL`, which cancels them all.
-- **Every combination of the four modifiers** has a key of its own, Meh and Hyper included. Keys that share a modifier don't drop it from each other.
+- **Every combination of the four modifiers** has a key of its own, Meh and Hyper included.
 - **Defaults for everything.** Callum's needs a `process_record_user` call and a list of cancel and ignored keys in your keymap. This is a community module: list it in `keymap.json` and it works, and you can change the modifiers, the ignored keys and the cancel keys from your keymap (see below).
 
 ## Keycodes
