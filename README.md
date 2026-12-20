@@ -13,11 +13,10 @@ QMK's own one-shot mods (`OSM()`) decide between a tap and a hold with `TAPPING_
 
 ## Differences from Callum's original
 
-- **A second tap cancels** the waiting mod. Callum's version uses separate cancel keys.
-- **Every combination of the four modifiers** has a key of its own, Meh and Hyper included.
-- **Mods that overlap are kept.** Hyper holds Shift too, so letting go of Hyper doesn't drop the Shift that the Shift key is still holding, and the other way around.
-- **Your keymap picks the modifiers.** Define `get_callum_mods()` to change what a key holds (see below).
-- **No setup in your keymap.** It is a community module: no `process_record_user` call and no list of cancel or ignore keys.
+- **A mod is used up when the next key goes down,** not when it comes back up as in Callum's. Tap Shift and roll through two letters, pressing the second before releasing the first: Callum's shifts both, these shift only the first.
+- **A second tap cancels** the waiting mod, and so does `CM_CNCL`, which cancels them all.
+- **Every combination of the four modifiers** has a key of its own, Meh and Hyper included. Keys that share a modifier don't drop it from each other.
+- **Defaults for everything.** Callum's needs a `process_record_user` call and a list of cancel and ignored keys in your keymap. This is a community module: list it in `keymap.json` and it works, and you can change the modifiers, the ignored keys and the cancel keys from your keymap (see below).
 
 ## Keycodes
 
@@ -38,6 +37,7 @@ QMK's own one-shot mods (`OSM()`) decide between a tap and a hold with `TAPPING_
 | `CALLUM_SAG` | `CM_SAG` | Shift+Alt+GUI |
 | `CALLUM_MEH` | `CM_MEH` | Ctrl+Shift+Alt (Meh) |
 | `CALLUM_HYPR` | `CM_HYPR` | Ctrl+Shift+Alt+GUI (Hyper) |
+| `CALLUM_CANCEL` | `CM_CNCL` | nothing: cancels every waiting mod |
 
 The combinations are named as QMK's own modifier macros are: `CM_CS` holds what `LCS()` adds, `CM_CAG` what `LCAG()` adds, and so on.
 
@@ -55,6 +55,34 @@ uint8_t get_callum_mods(uint16_t keycode) {
         case CM_HYPR: return MOD_BIT(KC_LCTL) | MOD_BIT(KC_LALT) | MOD_BIT(KC_LGUI);  // Meh
     }
     return callum_mods_default(keycode);
+}
+```
+
+## Ignored keys
+
+An ignored key doesn't use up a waiting mod: tap Cmd, press an ignored key, and Cmd still waits for the next one. The default is the modifier keys and `MO()` layer keys. To change it, define `is_callum_ignored_key()`; keep the default's test if you want those too:
+
+```c
+#include "callum_mods.h"
+
+bool is_callum_ignored_key(uint16_t keycode) {
+    switch (keycode) {
+        case TT(1):  // a layer key that isn't MO()
+            return true;
+    }
+    return IS_MODIFIER_KEYCODE(keycode) || IS_QK_MOMENTARY(keycode);
+}
+```
+
+## Cancel keys
+
+`CM_CNCL` cancels every waiting mod and does nothing else. A mod you are holding down stays down until you let go of it, then lets go without waiting for the next key. To make other keys cancel too, define `is_callum_cancel_key()`. Such a key cancels the mods first and then does its own job, unmodified:
+
+```c
+#include "callum_mods.h"
+
+bool is_callum_cancel_key(uint16_t keycode) {
+    return keycode == KC_ESC;  // Esc clears the waiting mods and sends Esc
 }
 ```
 

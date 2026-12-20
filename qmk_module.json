@@ -96,6 +96,12 @@
             "aliases": [
                 "CM_HYPR"
             ]
+        },
+        {
+            "key": "CALLUM_CANCEL",
+            "aliases": [
+                "CM_CNCL"
+            ]
         }
     ]
 }

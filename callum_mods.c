@@ -12,7 +12,7 @@ ASSERT_COMMUNITY_MODULES_MIN_API_VERSION(1, 0, 0);
 
 // the keycodes are declared in qmk_module.json, in this order
 #define CALLUM_FIRST CALLUM_CMD
-#define CALLUM_LAST  CALLUM_HYPR  // the last one in qmk_module.json
+#define CALLUM_LAST  CALLUM_HYPR  // the last mod in qmk_module.json; CALLUM_CANCEL follows it
 #define CALLUM_KEYS  (CALLUM_LAST - CALLUM_FIRST + 1)
 
 enum callum_state {
@@ -72,9 +72,27 @@ static void let_go(uint8_t i) {
     state[i] = IDLE;
 }
 
-// Keys that do not use up a waiting mod
-static bool passes_by(uint16_t keycode) {
+// Keys that do not use up a waiting mod. A keymap can define its own.
+__attribute__((weak)) bool is_callum_ignored_key(uint16_t keycode) {
     return IS_MODIFIER_KEYCODE(keycode) || IS_QK_MOMENTARY(keycode);
+}
+
+// Keys that cancel every waiting mod, besides CM_CNCL, and then do what they
+// do. A keymap can define its own; the default is none.
+__attribute__((weak)) bool is_callum_cancel_key(uint16_t keycode) {
+    return false;
+}
+
+// Every waiting mod lets go, and a mod held down now lets go when it comes
+// up, without waiting for the next key
+static void cancel_all(void) {
+    for (uint8_t i = 0; i < CALLUM_KEYS; i++) {
+        if (state[i] == QUEUED || state[i] == APPLIED) {
+            let_go(i);
+        } else if (state[i] == HELD) {
+            state[i] = HELD_USED;
+        }
+    }
 }
 
 // Runs before tap dance and the rest of QMK's key handling, so a tap dance or
@@ -103,7 +121,15 @@ bool pre_process_record_callum_mods(uint16_t keycode, keyrecord_t *record) {
         return false;
     }
 
-    if (passes_by(keycode)) {
+    // a cancel key: CM_CNCL does nothing else, the keymap's own go on
+    if (keycode == CALLUM_CANCEL || is_callum_cancel_key(keycode)) {
+        if (pressed) {
+            cancel_all();
+        }
+        return keycode != CALLUM_CANCEL;
+    }
+
+    if (is_callum_ignored_key(keycode)) {
         return true;
     }
 
