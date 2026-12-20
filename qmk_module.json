@@ -1,0 +1,28 @@
+{
+    "module_name": "Callum Mods",
+    "maintainer": "ohshitgorillas",
+    "license": "MIT",
+    "url": "https://github.com/ohshitgorillas/qmk-callummods",
+    "keycodes": [
+        {
+            "key": "CALLUM_CMD",
+            "aliases": ["CM_CMD"]
+        },
+        {
+            "key": "CALLUM_OPT",
+            "aliases": ["CM_OPT"]
+        },
+        {
+            "key": "CALLUM_CTL",
+            "aliases": ["CM_CTL"]
+        },
+        {
+            "key": "CALLUM_SFT",
+            "aliases": ["CM_SFT"]
+        },
+        {
+            "key": "CALLUM_HYPR",
+            "aliases": ["CM_HYPR"]
+        }
+    ]
+}

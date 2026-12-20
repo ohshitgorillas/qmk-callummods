@@ -1,0 +1,68 @@
+# Callum Mods
+
+One-shot modifiers for QMK with no timers, after [Callum Oakley's design](https://github.com/qmk/qmk_firmware/tree/user-keymaps-still-present/users/callum).
+
+- **Tap** one and it stays down for the next key, then lets go.
+- **Hold** one and it is a plain modifier for as long as it is held.
+- **Tap several** and they stack: tap Cmd, then Shift, then a letter.
+- **Tap one again** to cancel it.
+
+Layer keys (`MO()`) and the plain modifier keys don't use up a waiting mod, so you can tap a mod on one layer and type the key on another.
+
+QMK's own one-shot mods (`OSM()`) decide between a tap and a hold with `TAPPING_TERM`. These decide from the order of the key events alone, so a quick press that rolls into the next key is never mistaken for a hold.
+
+## Differences from Callum's original
+
+- **A second tap cancels** the waiting mod. Callum's version uses separate cancel keys.
+- **Mods that overlap are kept.** Hyper holds Shift too, so letting go of Hyper doesn't drop the Shift that the Shift key is still holding, and the other way around.
+- **Cmd and Ctrl follow the keymap config.** When Ctrl and GUI are swapped (`CG_SWAP`, or a keymap that sets `keymap_config.swap_lctl_lgui` for a host that isn't macOS), `CM_CMD` sends Ctrl and `CM_CTL` sends GUI.
+- **No setup in your keymap.** It is a community module: no `process_record_user` call and no list of cancel or ignore keys.
+
+## Keycodes
+
+| Key           | Alias     | Holds                                     |
+| ------------- | --------- | ----------------------------------------- |
+| `CALLUM_CMD`  | `CM_CMD`  | Cmd (GUI), or Ctrl with Ctrl and GUI swapped |
+| `CALLUM_OPT`  | `CM_OPT`  | Opt (Alt)                                 |
+| `CALLUM_CTL`  | `CM_CTL`  | Ctrl, or GUI with Ctrl and GUI swapped    |
+| `CALLUM_SFT`  | `CM_SFT`  | Shift                                     |
+| `CALLUM_HYPR` | `CM_HYPR` | Ctrl+Opt+Cmd+Shift                        |
+
+The aliases share the `CM_` prefix with `keymap_colemak.h`. Use the full names in a keymap that includes it.
+
+## Adding it to your keymap
+
+1. Add the module to your QMK userspace, either way:
+
+   **All of ohshitgorillas' modules** ([qmk_modules](https://github.com/ohshitgorillas/qmk_modules)):
+   ```bash
+   git submodule add https://github.com/ohshitgorillas/qmk_modules.git modules/ohshitgorillas
+   git submodule update --init --recursive
+   ```
+
+   **This module alone:**
+   ```bash
+   git submodule add https://github.com/ohshitgorillas/qmk-callummods.git modules/ohshitgorillas/callum_mods
+   ```
+
+   The folder must be named `callum_mods`: QMK names the module's functions after it.
+
+2. Add it to your `keymap.json`:
+
+   ```json
+   {
+       "modules": ["ohshitgorillas/callum_mods"]
+   }
+   ```
+
+3. Put the keys on a layer, for example the home row of a navigation layer:
+
+   ```c
+   CM_CMD, CM_CTL, CM_OPT, CM_SFT,
+   ```
+
+The module handles keys in `pre_process_record`, before tap dance, Leader and the rest of QMK, so those keys get the mod too. To change its handling, define `pre_process_record_callum_mods_kb()` in your keymap.
+
+## Credit
+
+The design is Callum Oakley's, from his userspace in QMK. This is a rewrite as a community module, MIT-licensed.
