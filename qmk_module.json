@@ -6,23 +6,96 @@
     "keycodes": [
         {
             "key": "CALLUM_CMD",
-            "aliases": ["CM_CMD"]
+            "aliases": [
+                "CM_CMD",
+                "CM_GUI",
+                "CM_WIN"
+            ]
         },
         {
             "key": "CALLUM_OPT",
-            "aliases": ["CM_OPT"]
+            "aliases": [
+                "CM_OPT",
+                "CM_ALT"
+            ]
         },
         {
             "key": "CALLUM_CTL",
-            "aliases": ["CM_CTL"]
+            "aliases": [
+                "CM_CTL"
+            ]
         },
         {
             "key": "CALLUM_SFT",
-            "aliases": ["CM_SFT"]
+            "aliases": [
+                "CM_SFT"
+            ]
+        },
+        {
+            "key": "CALLUM_CS",
+            "aliases": [
+                "CM_CS"
+            ]
+        },
+        {
+            "key": "CALLUM_CA",
+            "aliases": [
+                "CM_CA"
+            ]
+        },
+        {
+            "key": "CALLUM_CG",
+            "aliases": [
+                "CM_CG"
+            ]
+        },
+        {
+            "key": "CALLUM_SA",
+            "aliases": [
+                "CM_SA"
+            ]
+        },
+        {
+            "key": "CALLUM_SG",
+            "aliases": [
+                "CM_SG"
+            ]
+        },
+        {
+            "key": "CALLUM_AG",
+            "aliases": [
+                "CM_AG"
+            ]
+        },
+        {
+            "key": "CALLUM_CSG",
+            "aliases": [
+                "CM_CSG"
+            ]
+        },
+        {
+            "key": "CALLUM_CAG",
+            "aliases": [
+                "CM_CAG"
+            ]
+        },
+        {
+            "key": "CALLUM_SAG",
+            "aliases": [
+                "CM_SAG"
+            ]
+        },
+        {
+            "key": "CALLUM_MEH",
+            "aliases": [
+                "CM_MEH"
+            ]
         },
         {
             "key": "CALLUM_HYPR",
-            "aliases": ["CM_HYPR"]
+            "aliases": [
+                "CM_HYPR"
+            ]
         }
     ]
 }

@@ -14,19 +14,32 @@ QMK's own one-shot mods (`OSM()`) decide between a tap and a hold with `TAPPING_
 ## Differences from Callum's original
 
 - **A second tap cancels** the waiting mod. Callum's version uses separate cancel keys.
+- **Every combination of the four modifiers** has a key of its own, Meh and Hyper included.
 - **Mods that overlap are kept.** Hyper holds Shift too, so letting go of Hyper doesn't drop the Shift that the Shift key is still holding, and the other way around.
 - **Your keymap picks the modifiers.** Define `get_callum_mods()` to change what a key holds (see below).
 - **No setup in your keymap.** It is a community module: no `process_record_user` call and no list of cancel or ignore keys.
 
 ## Keycodes
 
-| Key           | Alias     | Holds                   |
-| ------------- | --------- | ----------------------- |
-| `CALLUM_CMD`  | `CM_CMD`  | GUI (Cmd, Win)          |
-| `CALLUM_OPT`  | `CM_OPT`  | Alt (Opt)               |
-| `CALLUM_CTL`  | `CM_CTL`  | Ctrl                    |
-| `CALLUM_SFT`  | `CM_SFT`  | Shift                   |
-| `CALLUM_HYPR` | `CM_HYPR` | Ctrl+Alt+GUI+Shift      |
+| Key | Aliases | Holds |
+| --- | --- | --- |
+| `CALLUM_CMD` | `CM_CMD`, `CM_GUI`, `CM_WIN` | GUI (Cmd, Win) |
+| `CALLUM_OPT` | `CM_OPT`, `CM_ALT` | Alt (Opt) |
+| `CALLUM_CTL` | `CM_CTL` | Ctrl |
+| `CALLUM_SFT` | `CM_SFT` | Shift |
+| `CALLUM_CS` | `CM_CS` | Ctrl+Shift |
+| `CALLUM_CA` | `CM_CA` | Ctrl+Alt |
+| `CALLUM_CG` | `CM_CG` | Ctrl+GUI |
+| `CALLUM_SA` | `CM_SA` | Shift+Alt |
+| `CALLUM_SG` | `CM_SG` | Shift+GUI |
+| `CALLUM_AG` | `CM_AG` | Alt+GUI |
+| `CALLUM_CSG` | `CM_CSG` | Ctrl+Shift+GUI |
+| `CALLUM_CAG` | `CM_CAG` | Ctrl+Alt+GUI |
+| `CALLUM_SAG` | `CM_SAG` | Shift+Alt+GUI |
+| `CALLUM_MEH` | `CM_MEH` | Ctrl+Shift+Alt (Meh) |
+| `CALLUM_HYPR` | `CM_HYPR` | Ctrl+Shift+Alt+GUI (Hyper) |
+
+The combinations are named as QMK's own modifier macros are: `CM_CS` holds what `LCS()` adds, `CM_CAG` what `LCAG()` adds, and so on.
 
 The aliases share the `CM_` prefix with `keymap_colemak.h`. Use the full names in a keymap that includes it.
 

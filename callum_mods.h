@@ -7,6 +7,6 @@
 // to change them; the default is callum_mods_default().
 uint8_t get_callum_mods(uint16_t keycode);
 
-// GUI, Alt, Ctrl, Shift, and all four, for CM_CMD, CM_OPT, CM_CTL, CM_SFT
-// and CM_HYPR
+// The modifiers each key is named for: CM_CMD holds GUI, CM_CS Ctrl+Shift,
+// CM_HYPR all four (the table in README.md)
 uint8_t callum_mods_default(uint16_t keycode);

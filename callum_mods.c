@@ -12,7 +12,7 @@ ASSERT_COMMUNITY_MODULES_MIN_API_VERSION(1, 0, 0);
 
 // the keycodes are declared in qmk_module.json, in this order
 #define CALLUM_FIRST CALLUM_CMD
-#define CALLUM_LAST  CALLUM_HYPR
+#define CALLUM_LAST  CALLUM_HYPR  // the last one in qmk_module.json
 #define CALLUM_KEYS  (CALLUM_LAST - CALLUM_FIRST + 1)
 
 enum callum_state {
@@ -33,7 +33,17 @@ uint8_t callum_mods_default(uint16_t keycode) {
         case CALLUM_OPT:  return MOD_BIT(KC_LALT);
         case CALLUM_CTL:  return MOD_BIT(KC_LCTL);
         case CALLUM_SFT:  return MOD_BIT(KC_LSFT);
-        case CALLUM_HYPR: return MOD_BIT(KC_LCTL) | MOD_BIT(KC_LALT) | MOD_BIT(KC_LGUI) | MOD_BIT(KC_LSFT);
+        case CALLUM_CS:   return MOD_BIT(KC_LCTL) | MOD_BIT(KC_LSFT);
+        case CALLUM_CA:   return MOD_BIT(KC_LCTL) | MOD_BIT(KC_LALT);
+        case CALLUM_CG:   return MOD_BIT(KC_LCTL) | MOD_BIT(KC_LGUI);
+        case CALLUM_SA:   return MOD_BIT(KC_LSFT) | MOD_BIT(KC_LALT);
+        case CALLUM_SG:   return MOD_BIT(KC_LSFT) | MOD_BIT(KC_LGUI);
+        case CALLUM_AG:   return MOD_BIT(KC_LALT) | MOD_BIT(KC_LGUI);
+        case CALLUM_CSG:  return MOD_BIT(KC_LCTL) | MOD_BIT(KC_LSFT) | MOD_BIT(KC_LGUI);
+        case CALLUM_CAG:  return MOD_BIT(KC_LCTL) | MOD_BIT(KC_LALT) | MOD_BIT(KC_LGUI);
+        case CALLUM_SAG:  return MOD_BIT(KC_LSFT) | MOD_BIT(KC_LALT) | MOD_BIT(KC_LGUI);
+        case CALLUM_MEH:  return MOD_BIT(KC_LCTL) | MOD_BIT(KC_LSFT) | MOD_BIT(KC_LALT);
+        case CALLUM_HYPR: return MOD_BIT(KC_LCTL) | MOD_BIT(KC_LSFT) | MOD_BIT(KC_LALT) | MOD_BIT(KC_LGUI);
     }
     return 0;
 }
