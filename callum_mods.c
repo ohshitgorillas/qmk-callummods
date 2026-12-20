@@ -6,7 +6,7 @@
  * do not use up a waiting mod.
  */
 
-#include "quantum.h"
+#include "callum_mods.h"
 
 ASSERT_COMMUNITY_MODULES_MIN_API_VERSION(1, 0, 0);
 
@@ -26,23 +26,25 @@ enum callum_state {
 static uint8_t state[CALLUM_KEYS];
 static uint8_t sent[CALLUM_KEYS];  // the modifiers each key is holding down now
 
-// The modifiers a key holds. With Ctrl and GUI swapped in the keymap config
-// (Magic's CG_SWAP, or a keymap that swaps them for a host that isn't macOS),
-// Cmd and Ctrl swap too, as the plain modifier keys do.
-static uint8_t callum_mods(uint16_t keycode) {
-    const bool swap = keymap_config.swap_lctl_lgui;
+// The modifiers a key holds unless the keymap says otherwise
+uint8_t callum_mods_default(uint16_t keycode) {
     switch (keycode) {
-        case CALLUM_CMD:  return MOD_BIT(swap ? KC_LCTL : KC_LGUI);
-        case CALLUM_CTL:  return MOD_BIT(swap ? KC_LGUI : KC_LCTL);
+        case CALLUM_CMD:  return MOD_BIT(KC_LGUI);
         case CALLUM_OPT:  return MOD_BIT(KC_LALT);
+        case CALLUM_CTL:  return MOD_BIT(KC_LCTL);
         case CALLUM_SFT:  return MOD_BIT(KC_LSFT);
         case CALLUM_HYPR: return MOD_BIT(KC_LCTL) | MOD_BIT(KC_LALT) | MOD_BIT(KC_LGUI) | MOD_BIT(KC_LSFT);
     }
     return 0;
 }
 
+// A keymap can define its own to change what a key holds
+__attribute__((weak)) uint8_t get_callum_mods(uint16_t keycode) {
+    return callum_mods_default(keycode);
+}
+
 static void hold(uint8_t i, uint16_t keycode) {
-    sent[i]  = callum_mods(keycode);
+    sent[i]  = get_callum_mods(keycode);
     state[i] = HELD;
     register_mods(sent[i]);
 }

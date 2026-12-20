@@ -15,20 +15,35 @@ QMK's own one-shot mods (`OSM()`) decide between a tap and a hold with `TAPPING_
 
 - **A second tap cancels** the waiting mod. Callum's version uses separate cancel keys.
 - **Mods that overlap are kept.** Hyper holds Shift too, so letting go of Hyper doesn't drop the Shift that the Shift key is still holding, and the other way around.
-- **Cmd and Ctrl follow the keymap config.** When Ctrl and GUI are swapped (`CG_SWAP`, or a keymap that sets `keymap_config.swap_lctl_lgui` for a host that isn't macOS), `CM_CMD` sends Ctrl and `CM_CTL` sends GUI.
+- **Your keymap picks the modifiers.** Define `get_callum_mods()` to change what a key holds (see below).
 - **No setup in your keymap.** It is a community module: no `process_record_user` call and no list of cancel or ignore keys.
 
 ## Keycodes
 
-| Key           | Alias     | Holds                                     |
-| ------------- | --------- | ----------------------------------------- |
-| `CALLUM_CMD`  | `CM_CMD`  | Cmd (GUI), or Ctrl with Ctrl and GUI swapped |
-| `CALLUM_OPT`  | `CM_OPT`  | Opt (Alt)                                 |
-| `CALLUM_CTL`  | `CM_CTL`  | Ctrl, or GUI with Ctrl and GUI swapped    |
-| `CALLUM_SFT`  | `CM_SFT`  | Shift                                     |
-| `CALLUM_HYPR` | `CM_HYPR` | Ctrl+Opt+Cmd+Shift                        |
+| Key           | Alias     | Holds                   |
+| ------------- | --------- | ----------------------- |
+| `CALLUM_CMD`  | `CM_CMD`  | GUI (Cmd, Win)          |
+| `CALLUM_OPT`  | `CM_OPT`  | Alt (Opt)               |
+| `CALLUM_CTL`  | `CM_CTL`  | Ctrl                    |
+| `CALLUM_SFT`  | `CM_SFT`  | Shift                   |
+| `CALLUM_HYPR` | `CM_HYPR` | Ctrl+Alt+GUI+Shift      |
 
 The aliases share the `CM_` prefix with `keymap_colemak.h`. Use the full names in a keymap that includes it.
+
+## Changing the modifiers
+
+To make a key hold something else, define `get_callum_mods()` in your keymap. It gets the keycode and returns `MOD_BIT()`s; `callum_mods_default()` gives the table above for the keys you don't change:
+
+```c
+#include "callum_mods.h"
+
+uint8_t get_callum_mods(uint16_t keycode) {
+    switch (keycode) {
+        case CM_HYPR: return MOD_BIT(KC_LCTL) | MOD_BIT(KC_LALT) | MOD_BIT(KC_LGUI);  // Meh
+    }
+    return callum_mods_default(keycode);
+}
+```
 
 ## Adding it to your keymap
 
